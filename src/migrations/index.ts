@@ -21,6 +21,8 @@ import * as migration_20261116_230000_whatsapp from './20261116_230000_whatsapp'
 import * as migration_20261116_230500_whatsapp_link from './20261116_230500_whatsapp_link';
 import * as migration_20261119_160000_moldura_sem_preta from './20261119_160000_moldura_sem_preta';
 import * as migration_20261120_120000_releituras_imagens from './20261120_120000_releituras_imagens';
+import * as migration_20261122_150000_manga_ao_por_do_sol from './20261122_150000_manga_ao_por_do_sol';
+import * as migration_20261122_150500_papel_fotografico from './20261122_150500_papel_fotografico';
 
 export const migrations = [
   {
@@ -137,5 +139,15 @@ export const migrations = [
     up: migration_20261120_120000_releituras_imagens.up,
     down: migration_20261120_120000_releituras_imagens.down,
     name: '20261120_120000_releituras_imagens',
+  },
+  {
+    up: migration_20261122_150000_manga_ao_por_do_sol.up,
+    down: migration_20261122_150000_manga_ao_por_do_sol.down,
+    name: '20261122_150000_manga_ao_por_do_sol',
+  },
+  {
+    up: migration_20261122_150500_papel_fotografico.up,
+    down: migration_20261122_150500_papel_fotografico.down,
+    name: '20261122_150500_papel_fotografico',
   },
 ];
