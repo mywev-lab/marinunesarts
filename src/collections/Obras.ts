@@ -17,6 +17,7 @@ export const WORK_STATUS = [
   { label: 'Disponível', value: 'disponivel' },
   { label: 'Coleção particular', value: 'colecao-particular' },
   { label: 'Vendida', value: 'vendida' },
+  { label: 'Só o print à venda', value: 'so-print' },
 ]
 
 export const Obras: CollectionConfig = {

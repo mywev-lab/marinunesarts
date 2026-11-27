@@ -23,6 +23,8 @@ import * as migration_20261119_160000_moldura_sem_preta from './20261119_160000_
 import * as migration_20261120_120000_releituras_imagens from './20261120_120000_releituras_imagens';
 import * as migration_20261122_150000_manga_ao_por_do_sol from './20261122_150000_manga_ao_por_do_sol';
 import * as migration_20261122_150500_papel_fotografico from './20261122_150500_papel_fotografico';
+import * as migration_20261126_215000_obras_status_so_print from './20261126_215000_obras_status_so_print';
+import * as migration_20261126_220000_abstratas_tarde_no_chale from './20261126_220000_abstratas_tarde_no_chale';
 
 export const migrations = [
   {
@@ -149,5 +151,15 @@ export const migrations = [
     up: migration_20261122_150500_papel_fotografico.up,
     down: migration_20261122_150500_papel_fotografico.down,
     name: '20261122_150500_papel_fotografico',
+  },
+  {
+    up: migration_20261126_215000_obras_status_so_print.up,
+    down: migration_20261126_215000_obras_status_so_print.down,
+    name: '20261126_215000_obras_status_so_print',
+  },
+  {
+    up: migration_20261126_220000_abstratas_tarde_no_chale.up,
+    down: migration_20261126_220000_abstratas_tarde_no_chale.down,
+    name: '20261126_220000_abstratas_tarde_no_chale',
   },
 ];

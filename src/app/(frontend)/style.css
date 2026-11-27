@@ -339,7 +339,7 @@ h3, .h3 { font-size: 1.3rem; line-height: 1.25; }
 .card-price { font-weight: 600; color: var(--ink); }
 .card-tag { color: var(--ink-soft); font-size: .85rem; }
 .card-status { font-weight: 600; font-size: .85rem; }
-.card-status--disponivel { color: var(--olive-deep); }
+.card-status--disponivel, .card-status--so-print { color: var(--olive-deep); }
 .card-status--colecao-particular, .card-status--vendida { color: var(--ink-soft); }
 
 /* =========================================================

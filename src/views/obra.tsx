@@ -73,9 +73,11 @@ export async function ObraView({ locale, slug }: { locale: Locale; slug: string 
     : null
 
   // Original: com print em destaque, o botão deixa claro que a pergunta é sobre a obra original
-  let action = { href: contact(t.subjects.buyWork), label: printAction ? t.askAboutOriginal : t.askAboutWork }
+  let action: { href: string; label: string } | null = { href: contact(t.subjects.buyWork), label: printAction ? t.askAboutOriginal : t.askAboutWork }
   if (w.status === 'disponivel') action = { href: contact(t.subjects.buyWork), label: printAction ? t.askAboutOriginal : t.interestedInWork }
   if (w.status === 'colecao-particular' || w.status === 'vendida') action = { href: contact(t.subjects.commission), label: t.commissionSimilar }
+  // só o print está à venda: sem botão sobre o original
+  if (w.status === 'so-print') action = printAction ? null : { href: contact(t.subjects.buyPrint), label: t.requestPrint }
 
   return (
     <Page settings={settings} locale={locale} path={path} current="portfolio" whatsappText={t.whatsappAbout(w.title)}>
@@ -109,9 +111,11 @@ export async function ObraView({ locale, slug }: { locale: Locale; slug: string 
                 {printAction.label}
               </a>
             ) : null}
-            <a className={`btn ${printAction ? 'btn-outline' : 'btn-primary'}`} href={action.href}>
-              {action.label}
-            </a>
+            {action ? (
+              <a className={`btn ${printAction ? 'btn-outline' : 'btn-primary'}`} href={action.href}>
+                {action.label}
+              </a>
+            ) : null}
             {w.etsy?.url ? (
               <a className="btn btn-outline" href={w.etsy.url} target="_blank" rel="noopener">
                 {w.etsy.label || t.viewOnEtsy}
