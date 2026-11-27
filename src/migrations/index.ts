@@ -26,6 +26,7 @@ import * as migration_20261122_150500_papel_fotografico from './20261122_150500_
 import * as migration_20261126_215000_obras_status_so_print from './20261126_215000_obras_status_so_print';
 import * as migration_20261126_220000_abstratas_tarde_no_chale from './20261126_220000_abstratas_tarde_no_chale';
 import * as migration_20261127_160000_colecao_cozinha from './20261127_160000_colecao_cozinha';
+import * as migration_20261127_180000_luz_sobre_o_lago from './20261127_180000_luz_sobre_o_lago';
 
 export const migrations = [
   {
@@ -167,5 +168,10 @@ export const migrations = [
     up: migration_20261127_160000_colecao_cozinha.up,
     down: migration_20261127_160000_colecao_cozinha.down,
     name: '20261127_160000_colecao_cozinha',
+  },
+  {
+    up: migration_20261127_180000_luz_sobre_o_lago.up,
+    down: migration_20261127_180000_luz_sobre_o_lago.down,
+    name: '20261127_180000_luz_sobre_o_lago',
   },
 ];
