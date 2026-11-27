@@ -25,6 +25,7 @@ import * as migration_20261122_150000_manga_ao_por_do_sol from './20261122_15000
 import * as migration_20261122_150500_papel_fotografico from './20261122_150500_papel_fotografico';
 import * as migration_20261126_215000_obras_status_so_print from './20261126_215000_obras_status_so_print';
 import * as migration_20261126_220000_abstratas_tarde_no_chale from './20261126_220000_abstratas_tarde_no_chale';
+import * as migration_20261127_160000_colecao_cozinha from './20261127_160000_colecao_cozinha';
 
 export const migrations = [
   {
@@ -161,5 +162,10 @@ export const migrations = [
     up: migration_20261126_220000_abstratas_tarde_no_chale.up,
     down: migration_20261126_220000_abstratas_tarde_no_chale.down,
     name: '20261126_220000_abstratas_tarde_no_chale',
+  },
+  {
+    up: migration_20261127_160000_colecao_cozinha.up,
+    down: migration_20261127_160000_colecao_cozinha.down,
+    name: '20261127_160000_colecao_cozinha',
   },
 ];
