@@ -28,6 +28,7 @@ import * as migration_20261126_220000_abstratas_tarde_no_chale from './20261126_
 import * as migration_20261127_160000_colecao_cozinha from './20261127_160000_colecao_cozinha';
 import * as migration_20261127_180000_luz_sobre_o_lago from './20261127_180000_luz_sobre_o_lago';
 import * as migration_20261127_220000_montanha_em_brasa_aquarela from './20261127_220000_montanha_em_brasa_aquarela';
+import * as migration_20261128_160000_arvore_so_frutas_vermelhas from './20261128_160000_arvore_so_frutas_vermelhas';
 
 export const migrations = [
   {
@@ -179,5 +180,10 @@ export const migrations = [
     up: migration_20261127_220000_montanha_em_brasa_aquarela.up,
     down: migration_20261127_220000_montanha_em_brasa_aquarela.down,
     name: '20261127_220000_montanha_em_brasa_aquarela',
+  },
+  {
+    up: migration_20261128_160000_arvore_so_frutas_vermelhas.up,
+    down: migration_20261128_160000_arvore_so_frutas_vermelhas.down,
+    name: '20261128_160000_arvore_so_frutas_vermelhas',
   },
 ];

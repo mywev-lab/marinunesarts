@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       { source: '/produtos/:slug([^/.]+).html', destination: '/produtos/:slug', permanent: true },
       { source: '/blog/index.html', destination: '/blog', permanent: true },
       { source: '/blog/:slug/index.html', destination: '/blog/:slug', permanent: true },
+      // A Coleção Cozinha virou Coleção Frutas Vermelhas (28/11/2026)
+      { source: '/produtos/print-colecao-cozinha', destination: '/produtos/print-colecao-frutas-vermelhas', permanent: true },
+      { source: '/en/produtos/print-colecao-cozinha', destination: '/en/produtos/print-colecao-frutas-vermelhas', permanent: true },
     ]
   },
   webpack: (webpackConfig) => {
