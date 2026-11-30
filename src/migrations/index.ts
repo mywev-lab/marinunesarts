@@ -29,6 +29,7 @@ import * as migration_20261127_160000_colecao_cozinha from './20261127_160000_co
 import * as migration_20261127_180000_luz_sobre_o_lago from './20261127_180000_luz_sobre_o_lago';
 import * as migration_20261127_220000_montanha_em_brasa_aquarela from './20261127_220000_montanha_em_brasa_aquarela';
 import * as migration_20261128_160000_arvore_so_frutas_vermelhas from './20261128_160000_arvore_so_frutas_vermelhas';
+import * as migration_20261130_160000_biblioteca_magica from './20261130_160000_biblioteca_magica';
 
 export const migrations = [
   {
@@ -185,5 +186,10 @@ export const migrations = [
     up: migration_20261128_160000_arvore_so_frutas_vermelhas.up,
     down: migration_20261128_160000_arvore_so_frutas_vermelhas.down,
     name: '20261128_160000_arvore_so_frutas_vermelhas',
+  },
+  {
+    up: migration_20261130_160000_biblioteca_magica.up,
+    down: migration_20261130_160000_biblioteca_magica.down,
+    name: '20261130_160000_biblioteca_magica',
   },
 ];
