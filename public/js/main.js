@@ -179,7 +179,9 @@
     let current = 0;
     const go = (i) => {
       current = (i + slides.length) % slides.length;
-      track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
+      // sem behavior: "smooth" aqui: o CSS (scroll-behavior) já anima, e no iPhone (WebKit) as duas coisas juntas
+      // com scroll-snap podem travar o carrossel
+      track.scrollTo({ left: current * track.clientWidth });
     };
     const mark = () => dots.forEach((d, i) => d.setAttribute("aria-current", String(i === current)));
     mark();
