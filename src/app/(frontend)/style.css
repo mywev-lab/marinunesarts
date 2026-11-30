@@ -802,10 +802,9 @@ body:has(.cookie-banner:not([hidden])) .wa-float { display: none; }
 
 /* carrossel do topo da página de Natal */
 .natal-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-/* no celular (de onde vem quase todo mundo do Instagram) as obras aparecem primeiro, e o título logo abaixo */
+/* no celular: título, promoção, texto, prazo e botões primeiro; o carrossel logo abaixo */
 @media (max-width: 900px) {
-  .natal-hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .natal-hero .hero-carousel { order: -1; }
+  .natal-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 .hero-carousel { position: relative; }
 .hc-track {
