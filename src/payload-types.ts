@@ -100,6 +100,7 @@ export interface Config {
     sobre: Sobre;
     'pagina-portfolio': PaginaPortfolio;
     'pagina-produtos': PaginaProduto;
+    'pagina-natal': PaginaNatal;
     contato: Contato;
     privacidade: Privacidade;
     'pagina-blog': PaginaBlog;
@@ -110,6 +111,7 @@ export interface Config {
     sobre: SobreSelect<false> | SobreSelect<true>;
     'pagina-portfolio': PaginaPortfolioSelect<false> | PaginaPortfolioSelect<true>;
     'pagina-produtos': PaginaProdutosSelect<false> | PaginaProdutosSelect<true>;
+    'pagina-natal': PaginaNatalSelect<false> | PaginaNatalSelect<true>;
     contato: ContatoSelect<false> | ContatoSelect<true>;
     privacidade: PrivacidadeSelect<false> | PrivacidadeSelect<true>;
     'pagina-blog': PaginaBlogSelect<false> | PaginaBlogSelect<true>;
@@ -1039,6 +1041,87 @@ export interface PaginaProduto {
   createdAt?: string | null;
 }
 /**
+ * Página com os prints, os preços e o prazo de Natal (efugioatelier.com/natal).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pagina-natal".
+ */
+export interface PaginaNatal {
+  id: number;
+  /**
+   * Desmarque depois do Natal para tirar a página do ar.
+   */
+  enabled?: boolean | null;
+  seo?: {
+    /**
+     * Até cerca de 60 caracteres.
+     */
+    title?: string | null;
+    /**
+     * Até cerca de 160 caracteres.
+     */
+    description?: string | null;
+  };
+  title: string;
+  /**
+   * Aparece logo abaixo do título, em destaque. Ex.: Promoção de Natal: print A4 sem moldura por R$ 34,90. Vazio: não aparece.
+   */
+  promo?: string | null;
+  lede?: string | null;
+  /**
+   * Aparece em destaque no topo da página.
+   */
+  deadline?: string | null;
+  /**
+   * Imagens que passam ao lado do título. Use imagens quadradas. Cada uma pode levar ao print da obra.
+   */
+  heroSlides?:
+    | {
+        image: number | Media;
+        product?: (number | null) | Produto;
+        /**
+         * Vazio: usa o nome do print.
+         */
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  pricesTitle?: string | null;
+  prices?:
+    | {
+        item: string;
+        plain?: string | null;
+        acetate?: string | null;
+        glass?: string | null;
+        plainBefore?: string | null;
+        acetateBefore?: string | null;
+        glassBefore?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  pricesNote?: string | null;
+  /**
+   * Ex.: A partir de R$ 39,90
+   */
+  printFrom?: string | null;
+  /**
+   * Ex.: A partir de R$ 49,90
+   */
+  collectionFrom?: string | null;
+  collectionsTitle?: string | null;
+  printsTitle?: string | null;
+  stepsTitle?: string | null;
+  steps?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  whatsappText?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contato".
  */
@@ -1335,6 +1418,60 @@ export interface PaginaProdutosSelect<T extends boolean = true> {
       };
   purchaseNote?: T;
   digitalNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pagina-natal_select".
+ */
+export interface PaginaNatalSelect<T extends boolean = true> {
+  enabled?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  title?: T;
+  promo?: T;
+  lede?: T;
+  deadline?: T;
+  heroSlides?:
+    | T
+    | {
+        image?: T;
+        product?: T;
+        caption?: T;
+        id?: T;
+      };
+  pricesTitle?: T;
+  prices?:
+    | T
+    | {
+        item?: T;
+        plain?: T;
+        acetate?: T;
+        glass?: T;
+        plainBefore?: T;
+        acetateBefore?: T;
+        glassBefore?: T;
+        id?: T;
+      };
+  pricesNote?: T;
+  printFrom?: T;
+  collectionFrom?: T;
+  collectionsTitle?: T;
+  printsTitle?: T;
+  stepsTitle?: T;
+  steps?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  whatsappText?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

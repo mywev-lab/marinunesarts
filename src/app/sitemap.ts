@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next'
 
-import { getObras, getPosts, getProdutos, getSettings } from '@/lib/data'
+import { getGlobal, getObras, getPosts, getProdutos, getSettings } from '@/lib/data'
 import { HTML_LANG, alternatePaths } from '@/lib/i18n'
 import { isoDay } from '@/lib/text'
 
 type Entry = MetadataRoute.Sitemap[number]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [settings, obras, produtos, posts] = await Promise.all([getSettings('pt'), getObras('pt'), getProdutos('pt'), getPosts('pt')])
+  const [settings, obras, produtos, posts, natal] = await Promise.all([getSettings('pt'), getObras('pt'), getProdutos('pt'), getPosts('pt'), getGlobal('pagina-natal', 'pt')])
   const base = settings.siteUrl.replace(/\/$/, '')
   const u = (path: string) => `${base}${path}`
 
@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both('/', { changeFrequency: 'weekly', priority: 1 }),
     ...both('/produtos', { changeFrequency: 'weekly', priority: 0.9 }),
     ...both('/portfolio', { changeFrequency: 'weekly', priority: 0.9 }),
+    ...(natal.enabled ? both('/natal', { changeFrequency: 'weekly', priority: 0.8 }) : []),
     ...produtos.flatMap((p) => both(`/produtos/${p.slug}`, { changeFrequency: 'monthly', priority: 0.8 })),
     ...obras.flatMap((o) => both(`/obras/${o.slug}`, { changeFrequency: 'monthly', priority: 0.7 })),
     ...both('/blog', { changeFrequency: 'weekly', priority: 0.8 }),

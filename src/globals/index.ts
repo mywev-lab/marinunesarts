@@ -398,6 +398,94 @@ export const Contato: GlobalConfig = {
   ]),
 }
 
+export const PaginaNatal: GlobalConfig = {
+  slug: 'pagina-natal',
+  label: 'Página de Natal',
+  admin: { group: 'Páginas', description: 'Página com os prints, os preços e o prazo de Natal (efugioatelier.com/natal).' },
+  access,
+  hooks,
+  fields: localizeTexts([
+    {
+      name: 'enabled',
+      label: 'Página no ar',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { description: 'Desmarque depois do Natal para tirar a página do ar.' },
+    },
+    seo,
+    { name: 'title', label: 'Título', type: 'text', required: true },
+    {
+      name: 'promo',
+      label: 'Promoção',
+      type: 'text',
+      admin: { description: 'Aparece logo abaixo do título, em destaque. Ex.: Promoção de Natal: print A4 sem moldura por R$ 34,90. Vazio: não aparece.' },
+    },
+    { name: 'lede', label: 'Texto de abertura', type: 'textarea' },
+    { name: 'deadline', label: 'Prazo', type: 'textarea', admin: { description: 'Aparece em destaque no topo da página.' } },
+    {
+      name: 'heroSlides',
+      label: 'Carrossel do topo',
+      type: 'array',
+      admin: { description: 'Imagens que passam ao lado do título. Use imagens quadradas. Cada uma pode levar ao print da obra.' },
+      fields: [
+        { name: 'image', label: 'Imagem', type: 'upload', relationTo: 'media', required: true },
+        {
+          type: 'row',
+          fields: [
+            { name: 'product', label: 'Print (link)', type: 'relationship', relationTo: 'produtos' },
+            { name: 'caption', label: 'Legenda', type: 'text', admin: { description: 'Vazio: usa o nome do print.' } },
+          ],
+        },
+      ],
+    },
+    { name: 'pricesTitle', label: 'Título da tabela de preços', type: 'text' },
+    {
+      name: 'prices',
+      label: 'Preços',
+      type: 'array',
+      fields: [
+        { name: 'item', label: 'Produto', type: 'text', required: true },
+        {
+          type: 'row',
+          fields: [
+            { name: 'plain', label: 'Sem moldura', type: 'text' },
+            { name: 'acetate', label: 'Moldura com acetato', type: 'text' },
+            { name: 'glass', label: 'Moldura com vidro', type: 'text' },
+          ],
+        },
+        {
+          type: 'collapsible',
+          label: 'Preço antes da promoção',
+          admin: { initCollapsed: true, description: 'Preencha só os preços que estão em promoção: o preço antes aparece riscado, ao lado do novo.' },
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'plainBefore', label: 'Sem moldura, antes', type: 'text' },
+                { name: 'acetateBefore', label: 'Acetato, antes', type: 'text' },
+                { name: 'glassBefore', label: 'Vidro, antes', type: 'text' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    { name: 'pricesNote', label: 'Observação abaixo da tabela', type: 'textarea' },
+    {
+      type: 'row',
+      fields: [
+        { name: 'printFrom', label: 'Preço nos cartões dos prints', type: 'text', admin: { description: 'Ex.: A partir de R$ 39,90' } },
+        { name: 'collectionFrom', label: 'Preço nos cartões das coleções', type: 'text', admin: { description: 'Ex.: A partir de R$ 49,90' } },
+      ],
+    },
+    { name: 'collectionsTitle', label: 'Título das coleções', type: 'text' },
+    { name: 'printsTitle', label: 'Título dos prints', type: 'text' },
+    { name: 'stepsTitle', label: 'Título de "como pedir"', type: 'text' },
+    { name: 'steps', label: 'Como pedir', type: 'array', fields: [{ name: 'text', label: 'Passo', type: 'text', required: true }] },
+    { name: 'whatsappText', label: 'Mensagem pronta do WhatsApp', type: 'text' },
+  ]),
+}
+
 export const Privacidade: GlobalConfig = {
   slug: 'privacidade',
   label: 'Política de privacidade',

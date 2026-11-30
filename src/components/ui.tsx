@@ -448,7 +448,7 @@ export function WorkCard({ work, locale, variant = 'portfolio' }: { work: Obra; 
   )
 }
 
-export function DigitalCard({ product, locale }: { product: Produto; locale: Locale }) {
+export function DigitalCard({ product, locale, priceLabel }: { product: Produto; locale: Locale; /** substitui o preço do cartão (ex.: página de Natal) */ priceLabel?: string | null }) {
   const t = dict(locale)
   const cover = product.images?.[0]?.image
   const isPrint = product.type === 'print'
@@ -478,7 +478,7 @@ export function DigitalCard({ product, locale }: { product: Produto; locale: Loc
             ) : null}
           </p>
           <p className="card-foot">
-            <span className="card-price">{product.price || t.priceOnRequest}</span>
+            <span className="card-price">{priceLabel || product.price || t.priceOnRequest}</span>
             <span className="card-tag">{isPrint ? t.print : t.digitalDownload}</span>
           </p>
         </div>

@@ -15,6 +15,7 @@ import type {
   Privacidade,
   Produto,
   Sobre,
+  PaginaNatal,
 } from '@/payload-types'
 import type { Locale } from './i18n'
 
@@ -29,6 +30,7 @@ type GlobalMap = {
   sobre: Sobre
   'pagina-portfolio': PaginaPortfolio
   'pagina-produtos': PaginaProdutos
+  'pagina-natal': PaginaNatal
   'pagina-blog': PaginaBlog
   contato: Contato
   privacidade: Privacidade

@@ -15,16 +15,7 @@ import { Posts } from './collections/Posts'
 import { Produtos } from './collections/Produtos'
 import { Users } from './collections/Users'
 import { SUPABASE_ROOT_CA } from './db/supabase-ca'
-import {
-  Configuracoes,
-  Contato,
-  Inicio,
-  PaginaBlog,
-  PaginaPortfolio,
-  PaginaProdutos,
-  Privacidade,
-  Sobre,
-} from './globals'
+import { Configuracoes, Contato, Inicio, PaginaBlog, PaginaPortfolio, PaginaProdutos, Privacidade, Sobre, PaginaNatal } from './globals'
 import { supabaseStorage } from './storage/supabase'
 
 const filename = fileURLToPath(import.meta.url)
@@ -79,7 +70,7 @@ export default buildConfig({
     fallback: true,
   },
   collections: [Obras, Produtos, Posts, Categorias, Media, Users],
-  globals: [Inicio, Sobre, PaginaPortfolio, PaginaProdutos, Contato, Privacidade, PaginaBlog, Configuracoes],
+  globals: [Inicio, Sobre, PaginaPortfolio, PaginaProdutos, PaginaNatal, Contato, Privacidade, PaginaBlog, Configuracoes],
   editor: pageEditor,
   // PAYLOAD_SECRET, se existir; senão, a chave secreta do Supabase criada pela integração da Vercel
   secret: process.env.PAYLOAD_SECRET || process.env.SUPABASE_JWT_SECRET || '',

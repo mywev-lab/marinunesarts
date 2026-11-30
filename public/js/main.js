@@ -169,4 +169,46 @@
 
   /* ---------- Ano no rodapé ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  /* ---------- Carrossel do topo (página de Natal) ---------- */
+  document.querySelectorAll(".hero-carousel").forEach((root) => {
+    const track = root.querySelector(".hc-track");
+    const slides = track ? Array.from(track.children) : [];
+    const dots = Array.from(root.querySelectorAll(".hc-dot"));
+    if (!track || slides.length < 2) return;
+    let current = 0;
+    const go = (i) => {
+      current = (i + slides.length) % slides.length;
+      track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
+    };
+    const mark = () => dots.forEach((d, i) => d.setAttribute("aria-current", String(i === current)));
+    mark();
+    // ao arrastar no celular, descobre qual imagem ficou à vista
+    let t;
+    track.addEventListener("scroll", () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        current = Math.round(track.scrollLeft / track.clientWidth);
+        mark();
+      }, 80);
+    }, { passive: true });
+    root.querySelector(".hc-prev")?.addEventListener("click", () => { stop(); go(current - 1); });
+    root.querySelector(".hc-next")?.addEventListener("click", () => { stop(); go(current + 1); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { stop(); go(i); }));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); stop(); go(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(current - 1); }
+    });
+    // passa sozinho a cada 5 s; para quando a pessoa interage e não roda para quem pediu menos movimento
+    let timer = null;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() { if (!reduce && !timer) timer = setInterval(() => go(current + 1), 5000); }
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    track.addEventListener("pointerdown", stop, { passive: true });
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    start();
+  });
 })();
