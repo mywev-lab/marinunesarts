@@ -32,6 +32,7 @@ import * as migration_20261128_160000_arvore_so_frutas_vermelhas from './2026112
 import * as migration_20261130_160000_biblioteca_magica from './20261130_160000_biblioteca_magica';
 import * as migration_20261130_202600_pagina_natal from './20261130_202600_pagina_natal';
 import * as migration_20261130_210000_pagina_natal_conteudo from './20261130_210000_pagina_natal_conteudo';
+import * as migration_20261204_160000_biblioteca_magica_a3 from './20261204_160000_biblioteca_magica_a3';
 
 export const migrations = [
   {
@@ -202,6 +203,11 @@ export const migrations = [
   {
     up: migration_20261130_210000_pagina_natal_conteudo.up,
     down: migration_20261130_210000_pagina_natal_conteudo.down,
-    name: '20261130_210000_pagina_natal_conteudo'
+    name: '20261130_210000_pagina_natal_conteudo',
+  },
+  {
+    up: migration_20261204_160000_biblioteca_magica_a3.up,
+    down: migration_20261204_160000_biblioteca_magica_a3.down,
+    name: '20261204_160000_biblioteca_magica_a3',
   },
 ];
