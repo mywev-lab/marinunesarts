@@ -35,6 +35,7 @@ import * as migration_20261130_210000_pagina_natal_conteudo from './20261130_210
 import * as migration_20261204_160000_biblioteca_magica_a3 from './20261204_160000_biblioteca_magica_a3';
 import * as migration_20261208_150000_obras_status_acervo from './20261208_150000_obras_status_acervo';
 import * as migration_20261208_151000_gatinhos_cachoeiras_abaporu from './20261208_151000_gatinhos_cachoeiras_abaporu';
+import * as migration_20261208_160000_cachoeiras_nova_foto from './20261208_160000_cachoeiras_nova_foto';
 
 export const migrations = [
   {
@@ -221,5 +222,10 @@ export const migrations = [
     up: migration_20261208_151000_gatinhos_cachoeiras_abaporu.up,
     down: migration_20261208_151000_gatinhos_cachoeiras_abaporu.down,
     name: '20261208_151000_gatinhos_cachoeiras_abaporu',
+  },
+  {
+    up: migration_20261208_160000_cachoeiras_nova_foto.up,
+    down: migration_20261208_160000_cachoeiras_nova_foto.down,
+    name: '20261208_160000_cachoeiras_nova_foto',
   },
 ];
