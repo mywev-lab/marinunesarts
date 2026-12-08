@@ -18,6 +18,7 @@ export const WORK_STATUS = [
   { label: 'Coleção particular', value: 'colecao-particular' },
   { label: 'Vendida', value: 'vendida' },
   { label: 'Só o print à venda', value: 'so-print' },
+  { label: 'Acervo da artista (não está à venda, nem em print)', value: 'acervo' },
 ]
 
 export const Obras: CollectionConfig = {

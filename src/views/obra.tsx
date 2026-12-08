@@ -50,7 +50,7 @@ export async function ObraView({ locale, slug }: { locale: Locale; slug: string 
     [t.specs.format, w.format],
     [t.specs.status, w.status ? t.status[w.status] : t.askAvailability],
     // o original pode sair emoldurado enquanto estiver à venda
-    [t.specs.frame, w.status === 'vendida' || w.status === 'colecao-particular' ? '' : t.frameChoices],
+    [t.specs.frame, w.status === 'vendida' || w.status === 'colecao-particular' || w.status === 'acervo' ? '' : t.frameChoices],
   ].filter(([, v]) => v) as [string, string][]
   const mockups = (w.mockups || []).map((m) => asMedia(m.image)).filter(Boolean)
   const post = await techniquePost(w.technique, locale)
@@ -66,7 +66,9 @@ export async function ObraView({ locale, slug }: { locale: Locale; slug: string 
   // Prints: todas as obras podem ser pedidas em print (texto em Páginas → Produtos); se houver um produto de print,
   // leva até ele (de preferência o print só desta obra, e não um conjunto)
   const print = prints.find((p) => (p.works || []).length === 1) || prints[0]
-  const printAction = loja.printNote
+  // acervo da artista: a obra aparece no portfólio, sem venda do original nem de print
+  const acervo = w.status === 'acervo'
+  const printAction = loja.printNote && !acervo
     ? print
       ? { href: L(`/produtos/${print.slug}`), label: t.seePrint }
       : { href: contact(t.subjects.buyPrint), label: t.requestPrint }
@@ -78,6 +80,7 @@ export async function ObraView({ locale, slug }: { locale: Locale; slug: string 
   if (w.status === 'colecao-particular' || w.status === 'vendida') action = { href: contact(t.subjects.commission), label: t.commissionSimilar }
   // só o print está à venda: sem botão sobre o original
   if (w.status === 'so-print') action = printAction ? null : { href: contact(t.subjects.buyPrint), label: t.requestPrint }
+  if (acervo) action = null
 
   return (
     <Page settings={settings} locale={locale} path={path} current="portfolio" whatsappText={t.whatsappAbout(w.title)}>
@@ -122,7 +125,7 @@ export async function ObraView({ locale, slug }: { locale: Locale; slug: string 
               </a>
             ) : null}
           </div>
-          {loja.printNote ? <p className="work-note">{loja.printNote}</p> : null}
+          {loja.printNote && !acervo ? <p className="work-note">{loja.printNote}</p> : null}
           {w.instagram ? (
             <a className="text-link" href={w.instagram} target="_blank" rel="noopener">
               {t.seeInstagram}

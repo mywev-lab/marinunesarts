@@ -165,7 +165,7 @@ export interface Obra {
   /**
    * Deixe vazio para mostrar "Consulte a disponibilidade".
    */
-  status?: ('disponivel' | 'colecao-particular' | 'vendida' | 'so-print') | null;
+  status?: ('disponivel' | 'colecao-particular' | 'vendida' | 'so-print' | 'acervo') | null;
   categories?: ('aquarela' | 'giz-pastel' | 'paisagens' | 'natureza' | 'abstrata' | 'colecoes' | 'releituras')[] | null;
   /**
    * Deixe uma linha em branco para separar parágrafos.

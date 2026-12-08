@@ -89,7 +89,7 @@ const pt = {
   print: 'Print',
   digitalDownload: 'Download digital',
   readingCard: (n: number) => `Leitura de ${n} min`,
-  status: { disponivel: 'Disponível', 'colecao-particular': 'Coleção particular', vendida: 'Vendida', 'so-print': 'Disponível em print' } as Record<string, string>,
+  status: { disponivel: 'Disponível', 'colecao-particular': 'Coleção particular', vendida: 'Vendida', 'so-print': 'Disponível em print', acervo: 'Acervo da artista' } as Record<string, string>,
   categories: {
     todas: 'Todas',
     aquarela: 'Aquarela',
@@ -270,7 +270,7 @@ const en: Dictionary = {
   print: 'Print',
   digitalDownload: 'Digital download',
   readingCard: (n) => `${n} min read`,
-  status: { disponivel: 'Available', 'colecao-particular': 'Private collection', vendida: 'Sold', 'so-print': 'Available as a print' },
+  status: { disponivel: 'Available', 'colecao-particular': 'Private collection', vendida: 'Sold', 'so-print': 'Available as a print', acervo: "Artist's collection" },
   categories: {
     todas: 'All',
     aquarela: 'Watercolor',
