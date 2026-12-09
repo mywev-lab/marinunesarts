@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { getSettings } from './data'
-import { HTML_LANG, OG_LOCALE, alternatePaths, localizePath, type Locale } from './i18n'
+import { HTML_LANG, OG_LOCALE, alternatePaths, isPtOnly, localizePath, type Locale } from './i18n'
 import { absoluteUrl, asMedia, pick, type MediaRef } from './media'
 
 export async function pageMetadata({
@@ -38,7 +38,8 @@ export async function pageMetadata({
     description: description || undefined,
     alternates: {
       canonical: url,
-      languages: { [HTML_LANG.pt]: paths.pt, [HTML_LANG.en]: paths.en, 'x-default': paths.pt },
+      // páginas só em português não têm versão em inglês para indicar
+      languages: isPtOnly(path) ? undefined : { [HTML_LANG.pt]: paths.pt, [HTML_LANG.en]: paths.en, 'x-default': paths.pt },
     },
     robots: noindex ? { index: false, follow: true } : undefined,
     openGraph: {
@@ -47,7 +48,7 @@ export async function pageMetadata({
       url,
       siteName: settings.siteName,
       locale: OG_LOCALE[locale],
-      alternateLocale: OG_LOCALE[locale === 'pt' ? 'en' : 'pt'],
+      alternateLocale: isPtOnly(path) ? undefined : OG_LOCALE[locale === 'pt' ? 'en' : 'pt'],
       type,
       images: imageUrl ? [{ url: imageUrl }] : undefined,
       ...(type === 'article' && article
@@ -96,4 +97,35 @@ export async function breadcrumbLd(items: [string, string][], locale: Locale) {
     '@type': 'BreadcrumbList',
     itemListElement: items.map(([href, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absoluteUrl(localizePath(href, locale), s.siteUrl) })),
   }
+}
+
+/**
+ * Marca e site (em todas as páginas): Organization + WebSite, com os mesmos identificadores nos dois idiomas.
+ * A loja (OnlineStore) é o ateliê da Mariane; os pedidos são fechados por conversa (WhatsApp, Direct, contato).
+ */
+export async function siteLd(locale: Locale) {
+  const s = await getSettings(locale)
+  const id = (hash: string) => absoluteUrl(`/${hash}`, s.siteUrl)
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': ['Organization', 'OnlineStore'],
+      '@id': id('#organization'),
+      name: s.siteName,
+      url: absoluteUrl('/', s.siteUrl),
+      logo: absoluteUrl('/images/brand/efugio-atelier-logo.png', s.siteUrl),
+      founder: { '@id': id('sobre#mariane-nunes') },
+      address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
+      sameAs: [s.social?.instagram, s.social?.etsy, s.social?.pinterest].filter(Boolean),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': id('#website'),
+      name: s.siteName,
+      url: absoluteUrl(localizePath('/', locale), s.siteUrl),
+      inLanguage: HTML_LANG[locale],
+      publisher: { '@id': id('#organization') },
+    },
+  ]
 }

@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "npm run ci",
-  "regions": ["gru1"],
-  "crons": [{ "path": "/cron/manter-ativo", "schedule": "17 11 * * *" }]
+  "regions": [
+    "gru1"
+  ],
+  "crons": [
+    {
+      "path": "/cron/manter-ativo",
+      "schedule": "17 11 * * *"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "hub-spoke-quadros": false
+    }
+  }
 }

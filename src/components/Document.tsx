@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import React from 'react'
 
-import { CookieBanner } from '@/components/ui'
+import { CookieBanner, JsonLd } from '@/components/ui'
 import { getSettings } from '@/lib/data'
 import { HTML_LANG, type Locale } from '@/lib/i18n'
+import { siteLd } from '@/lib/seo'
 
 /** Google Tag Manager do site (as tags, como o Google Analytics, são configuradas no próprio GTM) */
 const GTM_ID = 'GTM-5T5HFRXH'
@@ -56,6 +57,7 @@ gtag('js', new Date());
           />
         </noscript>
         {children}
+        <JsonLd data={await siteLd(locale)} />
         <CookieBanner settings={settings} locale={locale} />
         <Script src="/js/main.js" strategy="afterInteractive" />
       </body>

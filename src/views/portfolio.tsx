@@ -22,6 +22,11 @@ export async function PortfolioView({ locale }: { locale: Locale }) {
         <div className="container">
           <h1>{g.title}</h1>
           {g.lede ? <p className="page-lede">{g.lede}</p> : null}
+          {locale === 'pt' ? (
+            <p className="page-shop-link">
+              Procurando um quadro para a sua casa? <a href="/quadros-decorativos">Veja os quadros decorativos por ambiente, tema e técnica</a>.
+            </p>
+          ) : null}
         </div>
       </section>
       <section className="section section--tight" aria-label={t.works}>

@@ -36,6 +36,8 @@ import * as migration_20261204_160000_biblioteca_magica_a3 from './20261204_1600
 import * as migration_20261208_150000_obras_status_acervo from './20261208_150000_obras_status_acervo';
 import * as migration_20261208_151000_gatinhos_cachoeiras_abaporu from './20261208_151000_gatinhos_cachoeiras_abaporu';
 import * as migration_20261208_160000_cachoeiras_nova_foto from './20261208_160000_cachoeiras_nova_foto';
+import * as migration_20261209_154302_hub_spoke_quadros from './20261209_154302_hub_spoke_quadros';
+import * as migration_20261209_160000_hub_spoke_conteudo from './20261209_160000_hub_spoke_conteudo';
 
 export const migrations = [
   {
@@ -227,5 +229,15 @@ export const migrations = [
     up: migration_20261208_160000_cachoeiras_nova_foto.up,
     down: migration_20261208_160000_cachoeiras_nova_foto.down,
     name: '20261208_160000_cachoeiras_nova_foto',
+  },
+  {
+    up: migration_20261209_154302_hub_spoke_quadros.up,
+    down: migration_20261209_154302_hub_spoke_quadros.down,
+    name: '20261209_154302_hub_spoke_quadros',
+  },
+  {
+    up: migration_20261209_160000_hub_spoke_conteudo.up,
+    down: migration_20261209_160000_hub_spoke_conteudo.down,
+    name: '20261209_160000_hub_spoke_conteudo',
   },
 ];

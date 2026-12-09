@@ -1,21 +1,23 @@
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import React from 'react'
 
 import { Breadcrumb, DigitalCard, JsonLd, Page, Picture, SectionHead } from '@/components/ui'
 import { getGlobal, getPosts, getProduto, getProdutos, getSettings } from '@/lib/data'
 import { dict, localizePath, type Locale } from '@/lib/i18n'
 import { absoluteUrl, asMedia, pick } from '@/lib/media'
+import { isSinglePrint, productPath } from '@/lib/loja'
 import { breadcrumbLd, pageMetadata } from '@/lib/seo'
 import { contactUrl } from '@/lib/text'
 import type { Obra } from '@/payload-types'
 
+/** Prints de uma obra só não têm página própria: o print é vendido na página da obra (redirecionamento 301 no next.config) */
 export async function produtoParams() {
-  return (await getProdutos('pt')).map((p) => ({ slug: p.slug }))
+  return (await getProdutos('pt')).filter((p) => !isSinglePrint(p)).map((p) => ({ slug: p.slug }))
 }
 
 export async function produtoMetadata(locale: Locale, slug: string) {
   const p = await getProduto(slug, locale)
-  if (!p) return {}
+  if (!p || isSinglePrint(p)) return {}
   return pageMetadata({
     locale,
     title: `${p.name}: ${p.kind}`,
@@ -35,6 +37,8 @@ export async function ProdutoView({ locale, slug }: { locale: Locale; slug: stri
     getPosts(locale),
   ])
   if (!p) notFound()
+  // print novo de uma obra só (ainda fora da lista do next.config): leva para a página da obra
+  if (isSinglePrint(p)) permanentRedirect(localizePath(productPath(p), locale))
   const t = dict(locale)
   const L = (path: string) => localizePath(path, locale)
   const images = (p.images || []).map((im) => asMedia(im.image)).filter((m): m is NonNullable<typeof m> => Boolean(m))

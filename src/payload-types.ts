@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     obras: Obra;
     produtos: Produto;
+    vitrines: Vitrine;
     posts: Post;
     categorias: Categoria;
     media: Media;
@@ -82,6 +83,7 @@ export interface Config {
   collectionsSelect: {
     obras: ObrasSelect<false> | ObrasSelect<true>;
     produtos: ProdutosSelect<false> | ProdutosSelect<true>;
+    vitrines: VitrinesSelect<false> | VitrinesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     categorias: CategoriasSelect<false> | CategoriasSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -100,6 +102,7 @@ export interface Config {
     sobre: Sobre;
     'pagina-portfolio': PaginaPortfolio;
     'pagina-produtos': PaginaProduto;
+    'pagina-quadros': PaginaQuadro;
     'pagina-natal': PaginaNatal;
     contato: Contato;
     privacidade: Privacidade;
@@ -111,6 +114,7 @@ export interface Config {
     sobre: SobreSelect<false> | SobreSelect<true>;
     'pagina-portfolio': PaginaPortfolioSelect<false> | PaginaPortfolioSelect<true>;
     'pagina-produtos': PaginaProdutosSelect<false> | PaginaProdutosSelect<true>;
+    'pagina-quadros': PaginaQuadrosSelect<false> | PaginaQuadrosSelect<true>;
     'pagina-natal': PaginaNatalSelect<false> | PaginaNatalSelect<true>;
     contato: ContatoSelect<false> | ContatoSelect<true>;
     privacidade: PrivacidadeSelect<false> | PrivacidadeSelect<true>;
@@ -166,7 +170,31 @@ export interface Obra {
    * Deixe vazio para mostrar "Consulte a disponibilidade".
    */
   status?: ('disponivel' | 'colecao-particular' | 'vendida' | 'so-print' | 'acervo') | null;
-  categories?: ('aquarela' | 'giz-pastel' | 'paisagens' | 'natureza' | 'abstrata' | 'colecoes' | 'releituras')[] | null;
+  /**
+   * Técnica e tema. Também definem em quais vitrines de quadros decorativos a obra aparece.
+   */
+  categories?:
+    | (
+        | 'aquarela'
+        | 'giz-pastel'
+        | 'paisagens'
+        | 'natureza'
+        | 'abstrata'
+        | 'colecoes'
+        | 'releituras'
+        | 'gatos'
+        | 'frutas'
+        | 'flores'
+      )[]
+    | null;
+  /**
+   * Ambientes em que a obra combina. Ela aparece na vitrine de cada ambiente marcado.
+   */
+  rooms?: ('sala' | 'cozinha' | 'quarto' | 'escritorio')[] | null;
+  /**
+   * Marque quando a obra é formada por várias peças (ex.: 6 pequenos quadros). Aparece em Conjuntos.
+   */
+  isSet?: boolean | null;
   /**
    * Deixe uma linha em branco para separar parágrafos.
    */
@@ -327,6 +355,92 @@ export interface Produto {
    * Final do endereço da página. Se ficar em branco, é criado a partir do título. Mudar depois quebra links antigos.
    */
   slug: string;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Páginas de categoria de quadros decorativos. A vitrine só aparece no site quando está ativa e tem o número mínimo de obras.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vitrines".
+ */
+export interface Vitrine {
+  id: number;
+  title: string;
+  /**
+   * Usado nos cartões e menus.
+   */
+  label: string;
+  group: 'ambiente' | 'tema' | 'tecnica' | 'tipo';
+  /**
+   * Marcado: /endereço (ex.: /prints-artisticos). Desmarcado: /quadros-decorativos/endereço.
+   */
+  root?: boolean | null;
+  rule: {
+    type: 'ambiente' | 'categoria' | 'originais' | 'prints' | 'conjuntos' | 'encomenda';
+    category?:
+      | (
+          | 'aquarela'
+          | 'giz-pastel'
+          | 'paisagens'
+          | 'natureza'
+          | 'abstrata'
+          | 'colecoes'
+          | 'releituras'
+          | 'gatos'
+          | 'frutas'
+          | 'flores'
+        )
+      | null;
+    room?: ('sala' | 'cozinha' | 'quarto' | 'escritorio') | null;
+  };
+  seo?: {
+    /**
+     * Até cerca de 60 caracteres. Vazio: usa o título.
+     */
+    title?: string | null;
+    /**
+     * Até cerca de 160 caracteres.
+     */
+    description?: string | null;
+  };
+  /**
+   * Duas ou três frases, acima das obras.
+   */
+  intro: string;
+  /**
+   * Aparece depois das obras. Deixe uma linha em branco para separar parágrafos. Comece um parágrafo com "## " para um subtítulo.
+   */
+  content?: string | null;
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Vazio: usa a primeira obra da vitrine.
+   */
+  cover?: (number | null) | Media;
+  /**
+   * Aparecem no fim da página (só as que estão no ar).
+   */
+  related?: (number | Vitrine)[] | null;
+  posts?: (number | Post)[] | null;
+  /**
+   * Final do endereço da página. Se ficar em branco, é criado a partir do título. Mudar depois quebra links antigos.
+   */
+  slug: string;
+  /**
+   * Desmarcada, a página não existe no site nem no Google.
+   */
+  active?: boolean | null;
+  /**
+   * Com menos obras que isso, a página sai do ar sozinha.
+   */
+  minWorks?: number | null;
   order?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -508,6 +622,10 @@ export interface PayloadLockedDocument {
         value: number | Produto;
       } | null)
     | ({
+        relationTo: 'vitrines';
+        value: number | Vitrine;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: number | Post;
       } | null)
@@ -578,6 +696,8 @@ export interface ObrasSelect<T extends boolean = true> {
   format?: T;
   status?: T;
   categories?: T;
+  rooms?: T;
+  isSet?: T;
   description?: T;
   etsy?:
     | T
@@ -637,6 +757,47 @@ export interface ProdutosSelect<T extends boolean = true> {
         id?: T;
       };
   slug?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vitrines_select".
+ */
+export interface VitrinesSelect<T extends boolean = true> {
+  title?: T;
+  label?: T;
+  group?: T;
+  root?: T;
+  rule?:
+    | T
+    | {
+        type?: T;
+        category?: T;
+        room?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  intro?: T;
+  content?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  cover?: T;
+  related?: T;
+  posts?: T;
+  slug?: T;
+  active?: T;
+  minWorks?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1041,6 +1202,81 @@ export interface PaginaProduto {
   createdAt?: string | null;
 }
 /**
+ * Página principal da loja (efugioatelier.com/quadros-decorativos) e tabela de preços dos prints.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pagina-quadros".
+ */
+export interface PaginaQuadro {
+  id: number;
+  seo?: {
+    /**
+     * Até cerca de 60 caracteres.
+     */
+    title?: string | null;
+    /**
+     * Até cerca de 160 caracteres.
+     */
+    description?: string | null;
+  };
+  title: string;
+  lede?: string | null;
+  ctaLabel?: string | null;
+  /**
+   * Aparecem logo depois das categorias. Vazio: as primeiras obras do portfólio.
+   */
+  featured?: (number | Obra)[] | null;
+  collections?: (number | Produto)[] | null;
+  /**
+   * Fonte única dos preços: aparece na página Quadros decorativos, em Prints artísticos, na página de cada obra, na página de Natal e nos dados para o Google. Use o formato R$ 34,90.
+   */
+  prices?:
+    | {
+        item: string;
+        kind: 'print' | 'colecao';
+        size?: ('A4' | 'A3') | null;
+        plain?: string | null;
+        acetate?: string | null;
+        glass?: string | null;
+        plainBefore?: string | null;
+        acetateBefore?: string | null;
+        glassBefore?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  pricesNote?: string | null;
+  paper?: string | null;
+  formats?: {
+    title?: string | null;
+    original?: string | null;
+    print?: string | null;
+  };
+  differentials?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Aparece depois das vitrines. Deixe uma linha em branco para separar parágrafos. Comece com "## " para um subtítulo.
+   */
+  content?: string | null;
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  commission?: {
+    title?: string | null;
+    text?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Página com os prints, os preços e o prazo de Natal (efugioatelier.com/natal).
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1418,6 +1654,70 @@ export interface PaginaProdutosSelect<T extends boolean = true> {
       };
   purchaseNote?: T;
   digitalNote?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pagina-quadros_select".
+ */
+export interface PaginaQuadrosSelect<T extends boolean = true> {
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  title?: T;
+  lede?: T;
+  ctaLabel?: T;
+  featured?: T;
+  collections?: T;
+  prices?:
+    | T
+    | {
+        item?: T;
+        kind?: T;
+        size?: T;
+        plain?: T;
+        acetate?: T;
+        glass?: T;
+        plainBefore?: T;
+        acetateBefore?: T;
+        glassBefore?: T;
+        id?: T;
+      };
+  pricesNote?: T;
+  paper?: T;
+  formats?:
+    | T
+    | {
+        title?: T;
+        original?: T;
+        print?: T;
+      };
+  differentials?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  content?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  commission?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

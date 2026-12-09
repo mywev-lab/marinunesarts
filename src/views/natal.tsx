@@ -7,6 +7,7 @@ import React from 'react'
 
 import { DigitalCard, Page, Picture, SectionHead } from '@/components/ui'
 import { getGlobal, getProdutos, getSettings } from '@/lib/data'
+import { getHub, productPath } from '@/lib/loja'
 import { dict, localizePath, type Locale } from '@/lib/i18n'
 import { pageMetadata } from '@/lib/seo'
 import { paragraphs, whatsappUrl } from '@/lib/text'
@@ -23,7 +24,9 @@ function directUrl(instagram?: string | null): string | null {
 }
 
 export async function NatalView({ locale }: { locale: Locale }) {
-  const [settings, g, produtos] = await Promise.all([getSettings(locale), getGlobal('pagina-natal', locale), getProdutos(locale)])
+  const [settings, g, produtos, hub] = await Promise.all([getSettings(locale), getGlobal('pagina-natal', locale), getProdutos(locale), getHub(locale)])
+  // preços: tabela única em Páginas → Quadros decorativos
+  const prices = hub.prices || []
   if (!g.enabled) notFound()
   const t = dict(locale)
   const n = t.natal
@@ -83,7 +86,7 @@ export async function NatalView({ locale }: { locale: Locale }) {
                   const img = <Picture media={s.image} sizes="(max-width: 900px) 92vw, 46vw" eager={i === 0} maxFallback={1200} />
                   return (
                     <figure className="hc-slide" key={s.id || i} aria-roledescription={n.slide} aria-label={n.slideOf(i + 1, slides.length)}>
-                      {product ? <a href={localizePath(`/produtos/${product.slug}`, locale)}>{img}</a> : img}
+                      {product ? <a href={localizePath(productPath(product), locale)}>{img}</a> : img}
                       {caption ? <figcaption>{caption}</figcaption> : null}
                     </figure>
                   )
@@ -109,7 +112,7 @@ export async function NatalView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {(g.prices || []).length ? (
+      {prices.length ? (
         <section className="section section--tight" aria-labelledby="natal-precos">
           <div className="container">
             <SectionHead id="natal-precos" locale={locale} title={g.pricesTitle || n.prices} />
@@ -123,7 +126,7 @@ export async function NatalView({ locale }: { locale: Locale }) {
                 </tr>
               </thead>
               <tbody>
-                {(g.prices || []).map((row, i) => (
+                {prices.map((row, i) => (
                   <tr key={row.id || i}>
                     <th scope="row">{row.item}</th>
                     <td data-label={n.plain}>{price(row.plain, row.plainBefore)}</td>
