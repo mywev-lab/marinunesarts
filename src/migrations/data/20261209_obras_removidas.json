@@ -1,0 +1,22 @@
+{
+  "nota": "Cópia dos registros apagados em 09/12/2026 (Montanha em Brasa e Gatinho no Galho, com os prints). As imagens (media 38 e 14) continuam no banco.",
+  "obras": [
+    {"id": 15, "image_id": 38, "year": "2026", "status": "disponivel", "slug": "montanha-em-brasa", "order": 2, "show_on_home": false, "for_sale": true, "is_set": false,
+     "categories": ["aquarela", "paisagens"], "rooms": ["sala"],
+     "pt": {"title": "Montanha em Brasa", "technique": "Aquarela", "dimensions": "21 × 29,7 cm (A4)", "format": "Original", "description": "O último sol acende o cume da montanha em magenta, acima das encostas azuis e dos pinheiros já na sombra."},
+     "en": {"title": "Mountain Aglow", "technique": "Watercolor", "dimensions": "21 × 29.7 cm (A4)", "format": "Original", "description": "The last of the sun lights up the mountain peak in magenta, above blue slopes and pine trees already in shadow."}},
+    {"id": 10, "image_id": 14, "year": "2026", "status": null, "instagram": "https://www.instagram.com/marinunesarts/p/DbzXJqUthN5/", "slug": "gatinho-no-galho", "order": 100, "show_on_home": false, "for_sale": false, "is_set": false,
+     "categories": ["giz-pastel", "natureza", "gatos"], "rooms": ["quarto"],
+     "pt": {"title": "Gatinho no Galho", "technique": "Giz pastel oleoso sobre papel", "description": "Pintado no Dia Internacional do Gato: um gatinho rajado descansa num galho e observa tudo com calma."},
+     "en": {"title": "Kitten on a Branch", "technique": "Oil pastel on paper", "description": "Painted on International Cat Day: a tabby kitten rests on a branch and watches everything calmly."}}
+  ],
+  "produtos": [
+    {"id": 7, "slug": "print-montanha-em-brasa", "type": "print", "order": 240, "currency": "USD", "works": [15],
+     "pt": {"name": "Montanha em Brasa", "kind": "Print artístico", "category": "Planners", "card_meta": "A4 ou A3", "summary": "Print da pintura em aquarela Montanha em Brasa, impresso em papel fotográfico: uma montanha magenta ao pôr do sol, acima de encostas azuis e pinheiros. Disponível nos formatos A4 e A3."},
+     "en": {"name": "Mountain Aglow", "kind": "Art print", "category": "Planners", "card_meta": "A4 or A3", "summary": "Print of the watercolor painting Mountain Aglow, printed on photo paper: a magenta mountain at sunset, above blue slopes and pine trees. Available in A4 and A3."}},
+    {"id": 18, "slug": "print-gatinho-no-galho", "type": "print", "order": 350, "currency": "USD", "works": [10],
+     "pt": {"name": "Gatinho no Galho", "kind": "Print artístico", "category": "Planners", "card_meta": "A4 ou A3", "summary": "Print da pintura em giz pastel oleoso Gatinho no Galho, impresso em papel fotográfico: um gatinho rajado deitado num galho de árvore, com fundo verde. Disponível nos formatos A4 e A3."},
+     "en": {"name": "Kitten on a Branch", "kind": "Art print", "category": "Planners", "card_meta": "A4 or A3", "summary": "Print of the oil pastel painting Kitten on a Branch, printed on photo paper: a tabby kitten lying on a tree branch, with a green background. Available in A4 and A3."}}
+  ],
+  "referencias": {"pagina-quadros.featured": [15]}
+}

@@ -10,11 +10,16 @@ const dirname = path.dirname(__filename)
  * Prints de uma obra só (09/12/2026): o print passou a ser vendido na página da própria obra, com os preços.
  * /produtos/print-obra → /obras/obra (301). As coleções de 2 prints continuam em /produtos.
  */
+/** Obras retiradas do site: [slug, para onde a página antiga leva] */
+const OBRAS_REMOVIDAS: [string, string][] = [
+  ['montanha-em-brasa', '/quadros-decorativos/paisagens'],
+  ['gatinho-no-galho', '/quadros-decorativos/quarto'],
+]
+
 const PRINTS_AVULSOS = [
   'caminho-ao-entardecer',
   'tarde-no-chale',
   'gaivotas-ao-por-do-sol',
-  'montanha-em-brasa',
   'rosa-mediterraneo',
   'limoes-ao-ceu-rosa',
   'coqueiros-do-rio',
@@ -25,7 +30,6 @@ const PRINTS_AVULSOS = [
   'olhar-felino',
   'rio-de-janeiro',
   'limoes',
-  'gatinho-no-galho',
   'entre-o-vermelho-e-o-azul',
   'solidao',
   'noite-estrelada-releitura-van-gogh',
@@ -58,6 +62,13 @@ const nextConfig: NextConfig = {
       // A Coleção Cozinha virou Coleção Frutas Vermelhas (28/11/2026)
       { source: '/produtos/print-colecao-cozinha', destination: '/produtos/print-colecao-frutas-vermelhas', permanent: true },
       { source: '/en/produtos/print-colecao-cozinha', destination: '/en/produtos/print-colecao-frutas-vermelhas', permanent: true },
+      // obras retiradas do site a pedido da Mariane (09/12/2026)
+      ...OBRAS_REMOVIDAS.flatMap(([slug, destino]) => [
+        { source: `/obras/${slug}`, destination: destino, statusCode: 301 as const },
+        { source: `/produtos/print-${slug}`, destination: '/prints-artisticos', statusCode: 301 as const },
+        { source: `/en/works/${slug}`, destination: '/en/portfolio', statusCode: 301 as const },
+        { source: `/en/shop/print-${slug}`, destination: '/en/shop', statusCode: 301 as const },
+      ]),
       ...PRINTS_AVULSOS.flatMap((slug) => [
         { source: `/produtos/print-${slug}`, destination: `/obras/${slug}`, statusCode: 301 as const },
         { source: `/en/shop/print-${slug}`, destination: `/en/works/${slug}`, statusCode: 301 as const },

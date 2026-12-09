@@ -38,6 +38,7 @@ import * as migration_20261208_151000_gatinhos_cachoeiras_abaporu from './202612
 import * as migration_20261208_160000_cachoeiras_nova_foto from './20261208_160000_cachoeiras_nova_foto';
 import * as migration_20261209_154302_hub_spoke_quadros from './20261209_154302_hub_spoke_quadros';
 import * as migration_20261209_160000_hub_spoke_conteudo from './20261209_160000_hub_spoke_conteudo';
+import * as migration_20261209_200000_remover_montanha_gatinho from './20261209_200000_remover_montanha_gatinho';
 
 export const migrations = [
   {
@@ -239,5 +240,10 @@ export const migrations = [
     up: migration_20261209_160000_hub_spoke_conteudo.up,
     down: migration_20261209_160000_hub_spoke_conteudo.down,
     name: '20261209_160000_hub_spoke_conteudo',
+  },
+  {
+    up: migration_20261209_200000_remover_montanha_gatinho.up,
+    down: migration_20261209_200000_remover_montanha_gatinho.down,
+    name: '20261209_200000_remover_montanha_gatinho',
   },
 ];
