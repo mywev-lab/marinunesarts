@@ -5,6 +5,7 @@ import type { Configuracoes } from '@/lib/data'
 import { HTML_LANG, LOCALES, alternatePaths, dict, localizePath, type Locale } from '@/lib/i18n'
 import { asMedia, pick, srcSet, type MediaRef } from '@/lib/media'
 import { readingMinutes } from '@/lib/lexical'
+import { getLiveVitrines, isPtOnly, productPath } from '@/lib/loja'
 import { shortTechnique, whatsappNumber, whatsappUrl } from '@/lib/text'
 
 /* ---------------- imagem ---------------- */
@@ -133,12 +134,16 @@ export function SocialLinks({ settings, locale, className = 'social-links' }: { 
 /** Menu: endereço em português e chave do texto no dicionário */
 export const NAV = [
   ['/', 'inicio'],
+  ['/quadros-decorativos', 'quadros'],
   ['/portfolio', 'portfolio'],
   ['/produtos', 'produtos'],
   ['/blog', 'blog'],
   ['/sobre', 'sobre'],
   ['/contato', 'contato'],
 ] as const
+
+/** A loja de quadros decorativos só existe em português */
+const navFor = (locale: Locale) => NAV.filter(([href]) => locale === 'pt' || !isPtOnly(href))
 
 /** Seletor PT / EN: leva para a mesma página no outro idioma */
 export function LanguageSwitch({ locale, path }: { locale: Locale; path: string }) {
@@ -193,7 +198,7 @@ export function SiteHeader({
           </a>
           <nav className="main-nav" id="main-nav" aria-label={t.mainNav}>
             <ul>
-              {NAV.map(([href, id]) => (
+              {navFor(locale).map(([href, id]) => (
                 <li key={id}>
                   <a href={localizePath(href, locale)} aria-current={id === current ? 'page' : undefined}>
                     {t.nav[id]}
@@ -270,12 +275,13 @@ export function SiteFooter({ settings, locale }: { settings: Configuracoes; loca
         </div>
         <nav className="footer-col" aria-label={t.footer}>
           <p className="footer-heading">{t.footerExplore}</p>
-          {NAV.map(([href, id]) => (
+          {navFor(locale).map(([href, id]) => (
             <a key={id} href={localizePath(href, locale)}>
               {t.nav[id]}
             </a>
           ))}
         </nav>
+        {locale === 'pt' ? <ShopFooterCol /> : null}
         <div className="footer-col">
           <p className="footer-heading">{t.footerFollow}</p>
           {s.instagram ? (
@@ -309,6 +315,22 @@ export function SiteFooter({ settings, locale }: { settings: Configuracoes; loca
         </div>
       </div>
     </footer>
+  )
+}
+
+/** Rodapé: vitrines de quadros decorativos no ar (links rastreáveis para todas as categorias) */
+async function ShopFooterCol() {
+  const live = await getLiveVitrines()
+  if (!live.length) return null
+  return (
+    <nav className="footer-col" aria-label="Quadros decorativos">
+      <p className="footer-heading">Quadros decorativos</p>
+      {live.map(({ vitrine, path }) => (
+        <a key={vitrine.id} href={path}>
+          {vitrine.label}
+        </a>
+      ))}
+    </nav>
   )
 }
 
@@ -457,7 +479,8 @@ export function DigitalCard({ product, locale, priceLabel }: { product: Produto;
   const artCover = isPrint && (product.works || []).some((w) => typeof w === 'object' && w && (typeof w.image === 'object' ? w.image?.id : w.image) === coverId)
   return (
     <article className="card">
-      <a className="card-link" href={localizePath(`/produtos/${product.slug}`, locale)}>
+      {/* print de uma obra só: a página é a da própria obra (original e print juntos) */}
+      <a className="card-link" href={localizePath(productPath(product), locale)}>
         <div className={artCover ? 'card-mat' : 'card-mat card-mat--product'}>
           <Picture
             media={cover}
@@ -491,7 +514,7 @@ export function DigitalCard({ product, locale, priceLabel }: { product: Produto;
  * Coleção de prints em destaque, num cartão largo: o mockup (as pinturas emolduradas na parede), enquadrado
  * pelo ponto de foco da imagem; sem mockup, as pinturas do conjunto lado a lado.
  */
-export function CollectionCard({ product, works, locale }: { product: Produto; works: Obra[]; locale: Locale }) {
+export function CollectionCard({ product, works, locale, priceLabel }: { product: Produto; works: Obra[]; locale: Locale; priceLabel?: string | null }) {
   const t = dict(locale)
   const mockup = asMedia(product.mockup)
   const paintings = works.filter((w) => typeof w.image === 'object' && w.image)
@@ -522,7 +545,7 @@ export function CollectionCard({ product, works, locale }: { product: Produto; w
           <h3 className="card-title">{product.name}</h3>
           <p className="card-meta">{product.cardMeta || product.kind}</p>
           <p className="card-foot">
-            <span className="card-price">{product.price || t.priceOnRequest}</span>
+            <span className="card-price">{priceLabel || product.price || t.priceOnRequest}</span>
             <span className="card-tag">{t.print}</span>
           </p>
         </div>

@@ -29,6 +29,11 @@ export async function ProdutosView({ locale }: { locale: Locale }) {
         <div className="container">
           <h1>{g.title}</h1>
           {g.lede ? <p className="page-lede">{g.lede}</p> : null}
+          {locale === 'pt' ? (
+            <p className="page-shop-link">
+              Quadros para a sua casa: <a href="/quadros-decorativos">veja os quadros decorativos</a>, com preços, tamanhos e molduras.
+            </p>
+          ) : null}
         </div>
       </section>
       {categories.map((cat) => {

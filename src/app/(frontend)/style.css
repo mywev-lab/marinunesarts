@@ -609,7 +609,7 @@ body:has(.cookie-banner:not([hidden])) .wa-float { display: none; }
 /* no computador, no canto direito: não cobre os botões do topo da página inicial */
 @media (min-width: 760px) { .cookie-banner { left: auto; } }
 .footer-bottom a:hover { text-decoration: underline; }
-@media (min-width: 760px) { .footer-inner { grid-template-columns: 1.5fr 1fr 1fr; } }
+@media (min-width: 760px) { .footer-inner { grid-template-columns: 1.5fr; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; } }
 
 /* =========================================================
    BLOG — Diário do Ateliê
@@ -828,3 +828,80 @@ body:has(.cookie-banner:not([hidden])) .wa-float { display: none; }
 .hc-dot[aria-current="true"] { background: var(--olive); }
 .hc-prev:focus-visible, .hc-next:focus-visible, .hc-dot:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .hc-track { scroll-behavior: auto; } }
+
+/* =========================================================
+   Loja de quadros decorativos (hub e vitrines)
+   Mesmo visual do portfólio: passe-partout, muito respiro e tipografia serifada.
+   ========================================================= */
+.page-intro--shop { padding-top: clamp(1.2rem, 3vw, 2rem); }
+.page-intro--shop .page-lede + .page-lede { margin-top: .6rem; }
+.page-shop-link { margin-top: 1.2rem; color: var(--ink-soft); max-width: 60ch; }
+.page-shop-link a, .price-note a { color: var(--olive-deep); text-underline-offset: .2em; }
+.shop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-top: 1.6rem; }
+.shop-actions--center { justify-content: center; margin-top: 0; }
+.shop-from { color: var(--ink-soft); font-size: .95rem; }
+
+/* links em texto para vitrines (ambiente, tema, técnica) */
+.vitrine-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.vitrine-links a {
+  display: inline-block; padding: .45rem 1rem; border: 1px solid var(--line); border-radius: 999px;
+  font-size: .92rem; text-decoration: none; background: var(--ivory); transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.vitrine-links a:hover { border-color: var(--olive); color: var(--olive-deep); }
+.vitrine-links a[aria-current="page"] { background: var(--olive); border-color: var(--olive); color: var(--ivory); }
+.vitrine-siblings { margin-top: 1.6rem; }
+.vitrine-groups { display: grid; gap: 2rem; }
+@media (min-width: 760px) { .vitrine-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 3rem; } }
+.vitrine-groups h3 { font-size: 1.15rem; margin-bottom: .9rem; }
+.vitrine-card .card-title { font-size: 1.3rem; }
+
+/* original ou print + tabela */
+.formats { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+@media (min-width: 960px) { .formats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.formats h2 { margin-bottom: 1.4rem; }
+.formats-grid { display: grid; gap: 1.6rem; }
+.formats-grid h3 { margin-bottom: .5rem; }
+.formats-grid p { color: var(--ink-soft); margin-bottom: .6rem; max-width: 56ch; }
+.formats > div > .h3 { margin-bottom: .8rem; }
+
+.differentials { display: grid; gap: 1.6rem 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .differentials { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .differentials { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.differentials li { padding-top: 1rem; border-top: 1px solid var(--line); }
+.differentials h3 { margin-bottom: .5rem; }
+.differentials p { color: var(--ink-soft); font-size: .97rem; }
+
+/* texto com subtítulos */
+.prose { max-width: 68ch; }
+.prose h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 2.2rem 0 .9rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { color: var(--ink-soft); margin-bottom: 1rem; }
+
+/* perguntas frequentes */
+.faq { max-width: 780px; }
+.faq h2 { margin-bottom: 1.2rem; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  cursor: pointer; list-style: none; padding: 1.05rem 2rem 1.05rem 0; position: relative;
+  font-weight: 600;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: .2rem; top: .9rem; font-size: 1.3rem; color: var(--olive); }
+.faq-item[open] summary::after { content: "–"; }
+.faq-item p { color: var(--ink-soft); padding-bottom: 1.1rem; max-width: 64ch; }
+
+/* filtros das vitrines */
+.shop-filters { display: grid; gap: .9rem; margin-bottom: clamp(1.8rem, 4vw, 2.6rem); }
+.shop-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.shop-filter-label { font-size: .85rem; font-weight: 600; color: var(--ink-soft); min-width: 6.5rem; }
+.filters--compact { margin-bottom: 0; }
+.shop-filters .gallery-empty { padding-top: 0; }
+
+/* página da obra: vitrines e print */
+.work-vitrines { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.work-vitrines p { font-size: .88rem; color: var(--ink-soft); margin-bottom: .6rem; }
+.work-vitrines .vitrine-links a { font-size: .85rem; padding: .35rem .85rem; }
+.work-print .price-table { max-width: 820px; }
+.work-print .work-actions { margin-bottom: 0; }
+.post-shop { max-width: 780px; }
+.post-shop h2 { margin-bottom: .9rem; }

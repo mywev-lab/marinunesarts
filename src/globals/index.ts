@@ -440,9 +440,11 @@ export const PaginaNatal: GlobalConfig = {
     },
     { name: 'pricesTitle', label: 'Título da tabela de preços', type: 'text' },
     {
+      // Os preços passaram para Páginas → Quadros decorativos (fonte única). Campo mantido só para não apagar dados.
       name: 'prices',
-      label: 'Preços',
+      label: 'Preços (antigo)',
       type: 'array',
+      admin: { hidden: true },
       fields: [
         { name: 'item', label: 'Produto', type: 'text', required: true },
         {
@@ -484,6 +486,135 @@ export const PaginaNatal: GlobalConfig = {
     { name: 'steps', label: 'Como pedir', type: 'array', fields: [{ name: 'text', label: 'Passo', type: 'text', required: true }] },
     { name: 'whatsappText', label: 'Mensagem pronta do WhatsApp', type: 'text' },
   ]),
+}
+
+/** Tabela de preços dos prints: uma só para o site inteiro (Quadros decorativos, obras, prints e Natal) */
+const printPrices: Field = {
+  name: 'prices',
+  label: 'Preços dos prints',
+  type: 'array',
+  admin: {
+    description:
+      'Fonte única dos preços: aparece na página Quadros decorativos, em Prints artísticos, na página de cada obra, na página de Natal e nos dados para o Google. Use o formato R$ 34,90.',
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'item', label: 'Produto', type: 'text', required: true, localized: true },
+        {
+          name: 'kind',
+          label: 'Tipo',
+          type: 'select',
+          required: true,
+          defaultValue: 'print',
+          options: [
+            { label: 'Print de uma obra', value: 'print' },
+            { label: 'Coleção (2 prints)', value: 'colecao' },
+          ],
+        },
+        { name: 'size', label: 'Tamanho', type: 'select', options: ['A4', 'A3'].map((v) => ({ label: v, value: v })) },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'plain', label: 'Sem moldura', type: 'text' },
+        { name: 'acetate', label: 'Moldura com acetato', type: 'text' },
+        { name: 'glass', label: 'Moldura com vidro', type: 'text' },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Preço antes da promoção',
+      admin: { initCollapsed: true, description: 'Preencha só os preços que estão em promoção: o preço antes aparece riscado, ao lado do novo.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'plainBefore', label: 'Sem moldura, antes', type: 'text' },
+            { name: 'acetateBefore', label: 'Acetato, antes', type: 'text' },
+            { name: 'glassBefore', label: 'Vidro, antes', type: 'text' },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+/**
+ * Página Quadros decorativos (/quadros-decorativos): a vitrine principal da loja, ligada às vitrines de
+ * cada ambiente, tema, técnica e tipo. Só em português. Guarda também a tabela de preços dos prints.
+ */
+export const PaginaQuadros: GlobalConfig = {
+  slug: 'pagina-quadros',
+  label: 'Quadros decorativos',
+  admin: { group: 'Páginas', description: 'Página principal da loja (efugioatelier.com/quadros-decorativos) e tabela de preços dos prints.' },
+  access,
+  hooks,
+  fields: [
+    seo,
+    { name: 'title', label: 'Título (H1)', type: 'text', required: true },
+    { name: 'lede', label: 'Texto de abertura', type: 'textarea' },
+    { name: 'ctaLabel', label: 'Texto do botão do topo', type: 'text' },
+    {
+      name: 'featured',
+      label: 'Obras em destaque',
+      type: 'relationship',
+      relationTo: 'obras',
+      hasMany: true,
+      admin: { description: 'Aparecem logo depois das categorias. Vazio: as primeiras obras do portfólio.' },
+    },
+    {
+      name: 'collections',
+      label: 'Coleções em destaque',
+      type: 'relationship',
+      relationTo: 'produtos',
+      hasMany: true,
+      filterOptions: { type: { equals: 'print' } },
+    },
+    printPrices,
+    { name: 'pricesNote', label: 'Observação abaixo da tabela', type: 'textarea', localized: true },
+    { name: 'paper', label: 'Papel dos prints', type: 'text', localized: true, admin: { placeholder: 'Papel fotográfico ou couchê' } },
+    {
+      name: 'formats',
+      label: 'Original ou print',
+      type: 'group',
+      fields: [
+        { name: 'title', label: 'Título', type: 'text' },
+        { name: 'original', label: 'Sobre os originais', type: 'textarea' },
+        { name: 'print', label: 'Sobre os prints', type: 'textarea' },
+      ],
+    },
+    {
+      name: 'differentials',
+      label: 'Diferenciais',
+      type: 'array',
+      fields: [
+        { name: 'title', label: 'Título', type: 'text', required: true },
+        { name: 'text', label: 'Texto', type: 'textarea', required: true },
+      ],
+    },
+    { name: 'content', label: 'Texto sobre quadros decorativos', type: 'textarea', admin: { description: 'Aparece depois das vitrines. ' + paragraphsHelp.description + ' Comece com "## " para um subtítulo.' } },
+    {
+      name: 'faq',
+      label: 'Perguntas frequentes',
+      type: 'array',
+      fields: [
+        { name: 'question', label: 'Pergunta', type: 'text', required: true },
+        { name: 'answer', label: 'Resposta', type: 'textarea', required: true },
+      ],
+    },
+    {
+      name: 'commission',
+      label: 'Encomenda (fim da página)',
+      type: 'group',
+      fields: [
+        { name: 'title', label: 'Título', type: 'text' },
+        { name: 'text', label: 'Texto', type: 'textarea' },
+      ],
+    },
+  ],
 }
 
 export const Privacidade: GlobalConfig = {

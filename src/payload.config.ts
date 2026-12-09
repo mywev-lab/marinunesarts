@@ -14,8 +14,9 @@ import { Obras } from './collections/Obras'
 import { Posts } from './collections/Posts'
 import { Produtos } from './collections/Produtos'
 import { Users } from './collections/Users'
+import { Vitrines } from './collections/Vitrines'
 import { SUPABASE_ROOT_CA } from './db/supabase-ca'
-import { Configuracoes, Contato, Inicio, PaginaBlog, PaginaPortfolio, PaginaProdutos, Privacidade, Sobre, PaginaNatal } from './globals'
+import { Configuracoes, Contato, Inicio, PaginaBlog, PaginaPortfolio, PaginaProdutos, Privacidade, Sobre, PaginaNatal, PaginaQuadros } from './globals'
 import { supabaseStorage } from './storage/supabase'
 
 const filename = fileURLToPath(import.meta.url)
@@ -69,8 +70,8 @@ export default buildConfig({
     defaultLocale: 'pt',
     fallback: true,
   },
-  collections: [Obras, Produtos, Posts, Categorias, Media, Users],
-  globals: [Inicio, Sobre, PaginaPortfolio, PaginaProdutos, PaginaNatal, Contato, Privacidade, PaginaBlog, Configuracoes],
+  collections: [Obras, Produtos, Vitrines, Posts, Categorias, Media, Users],
+  globals: [Inicio, Sobre, PaginaPortfolio, PaginaProdutos, PaginaQuadros, PaginaNatal, Contato, Privacidade, PaginaBlog, Configuracoes],
   editor: pageEditor,
   // PAYLOAD_SECRET, se existir; senão, a chave secreta do Supabase criada pela integração da Vercel
   secret: process.env.PAYLOAD_SECRET || process.env.SUPABASE_JWT_SECRET || '',

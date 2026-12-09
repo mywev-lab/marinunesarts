@@ -2,7 +2,9 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { Figure, RichText } from '@/components/RichText'
+import { VitrineLinks } from '@/components/loja'
 import { Breadcrumb, JsonLd, Page, Picture, PostCard, SectionHead } from '@/components/ui'
+import { getLiveVitrines } from '@/lib/loja'
 import { getGlobal, getPost, getPosts, getSettings } from '@/lib/data'
 import { HTML_LANG, dict, localizePath, type Locale } from '@/lib/i18n'
 import { headingsOf, readingMinutes, wordCount } from '@/lib/lexical'
@@ -39,6 +41,11 @@ export async function PostView({ locale, slug }: { locale: Locale; slug: string 
   const L = (p: string) => localizePath(p, locale)
   const cat = typeof post.category === 'object' ? (post.category as Categoria) : null
   const related = (post.related || []).filter((r): r is Post => typeof r === 'object' && r !== null && r._status === 'published')
+  // vitrines de quadros decorativos que indicam este artigo (só em português)
+  const vitrines =
+    locale === 'pt'
+      ? (await getLiveVitrines()).filter(({ vitrine }) => (vitrine.posts || []).some((x) => (typeof x === 'object' && x ? x.id : x) === post.id))
+      : []
   const toc = headingsOf(post.content as any)
   const minutes = readingMinutes(post.content as any)
   const kind = (post.cover?.kind || 'art') as keyof typeof COVER_SIZES
@@ -134,6 +141,16 @@ export async function PostView({ locale, slug }: { locale: Locale; slug: string 
           </div>
         </div>
       </article>
+      {vitrines.length ? (
+        <section className="section section--tight" aria-labelledby="quadros-title">
+          <div className="container post-shop">
+            <h2 id="quadros-title" className="h3">
+              Quadros com esta técnica
+            </h2>
+            <VitrineLinks items={vitrines} />
+          </div>
+        </section>
+      ) : null}
       {post.cta?.title ? (
         <section className="section section--tight" aria-labelledby="cta-title">
           <div className="container commission post-cta">

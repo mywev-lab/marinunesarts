@@ -35,8 +35,12 @@ export function localizePath(href: string, locale: Locale): string {
   return `/en/${[SEGMENTS_EN[first] || first, ...rest].join('/')}${m[2]}`
 }
 
-/** Endereços da mesma página nos dois idiomas (para o seletor PT/EN e o Google) */
-export const alternatePaths = (path: string): Record<Locale, string> => ({ pt: path, en: localizePath(path, 'en') })
+/** Páginas só em português (loja de quadros decorativos): sem versão em inglês */
+export const PT_ONLY = ['/quadros-decorativos', '/prints-artisticos', '/quadros-personalizados']
+export const isPtOnly = (path: string) => PT_ONLY.some((p) => path === p || path.startsWith(`${p}/`))
+
+/** Endereços da mesma página nos dois idiomas (para o seletor PT/EN e o Google); página só em português → início em inglês */
+export const alternatePaths = (path: string): Record<Locale, string> => ({ pt: path, en: isPtOnly(path) ? '/en' : localizePath(path, 'en') })
 
 const pt = {
   skip: 'Pular para o conteúdo',
@@ -44,7 +48,7 @@ const pt = {
   mainNav: 'Navegação principal',
   openMenu: 'Abrir menu',
   closeMenu: 'Fechar menu',
-  nav: { inicio: 'Início', portfolio: 'Portfólio', produtos: 'Produtos', blog: 'Blog', sobre: 'Sobre', contato: 'Contato' },
+  nav: { inicio: 'Início', quadros: 'Quadros', portfolio: 'Portfólio', produtos: 'Produtos', blog: 'Blog', sobre: 'Sobre', contato: 'Contato' },
   language: 'Idioma',
   languageNames: { pt: 'Português', en: 'English' },
   social: (network: string, site: string) => `${network} de ${site}`,
@@ -99,6 +103,9 @@ const pt = {
     abstrata: 'Abstrata e moderna',
     colecoes: 'Coleções',
     releituras: 'Releituras',
+    gatos: 'Gatos',
+    frutas: 'Frutas',
+    flores: 'Flores',
   } as Record<string, string>,
   // início
   manifesto: 'Manifesto',
@@ -120,6 +127,16 @@ const pt = {
   interestedInWork: 'Tenho interesse nesta obra',
   commissionSimilar: 'Encomendar uma obra parecida',
   seePrint: 'Ver o print',
+  shop: {
+    printTitle: (title: string) => `Print de ${title}`,
+    printLede: (paper: string) => `${paper}, em A4 (21 × 29,7 cm) ou A3 (29,7 × 42 cm), sem moldura ou com moldura branca ou de madeira.`,
+    orderPrint: 'Pedir o print',
+    printWhatsapp: (title: string) => `Oi! Vi no site e quero o print de “${title}”.`,
+    inCollection: 'Também em coleção com 2 prints:',
+    inVitrines: 'Esta obra está em',
+    shopHome: 'Quadros decorativos',
+    printFrom: (price: string) => `Print a partir de ${price}`,
+  },
   requestPrint: 'Pedir um print',
   viewOnEtsy: 'Ver na Etsy',
   seeInstagram: 'Ver a publicação no Instagram',
@@ -225,7 +242,7 @@ const en: Dictionary = {
   mainNav: 'Main navigation',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
-  nav: { inicio: 'Home', portfolio: 'Portfolio', produtos: 'Shop', blog: 'Blog', sobre: 'About', contato: 'Contact' },
+  nav: { inicio: 'Home', quadros: 'Wall art', portfolio: 'Portfolio', produtos: 'Shop', blog: 'Blog', sobre: 'About', contato: 'Contact' },
   language: 'Language',
   languageNames: { pt: 'Português', en: 'English' },
   social: (network, site) => `${site} on ${network}`,
@@ -280,6 +297,9 @@ const en: Dictionary = {
     abstrata: 'Abstract and modern',
     colecoes: 'Collections',
     releituras: 'Reinterpretations',
+    gatos: 'Cats',
+    frutas: 'Fruit',
+    flores: 'Flowers',
   },
   manifesto: 'Statement',
   homeProducts: 'Shop',
@@ -298,6 +318,16 @@ const en: Dictionary = {
   interestedInWork: 'I am interested in this work',
   commissionSimilar: 'Commission a similar piece',
   seePrint: 'See the print',
+  shop: {
+    printTitle: (title: string) => `${title} print`,
+    printLede: (paper: string) => `${paper}, in A4 (21 × 29.7 cm) or A3 (29.7 × 42 cm), unframed or in a white or wood frame.`,
+    orderPrint: 'Order the print',
+    printWhatsapp: (title: string) => `Hi! I saw it on the website and I would like the print of “${title}”.`,
+    inCollection: 'Also in a 2-print collection:',
+    inVitrines: 'Find this work in',
+    shopHome: 'Wall art',
+    printFrom: (price: string) => `Prints from ${price}`,
+  },
   requestPrint: 'Request a print',
   viewOnEtsy: 'View on Etsy',
   seeInstagram: 'See the post on Instagram',

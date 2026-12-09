@@ -90,6 +90,71 @@
     if (fromHash && document.querySelector(`.filter-btn[data-filter="${CSS.escape(fromHash)}"]`)) applyFilter(fromHash);
   }
 
+  /* ---------- Filtros das vitrines de quadros decorativos (técnica, tipo, orientação) ---------- */
+  document.querySelectorAll("[data-shop-filters]").forEach((box) => {
+    const grid = document.querySelector(`[data-shop-grid="${CSS.escape(box.dataset.shopFilters)}"]`);
+    if (!grid) return;
+    const cards = grid.querySelectorAll(".card");
+    const empty = box.querySelector("[data-filter-empty]");
+    const chosen = {};
+    function apply() {
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = Object.entries(chosen).every(([key, value]) => !value || card.dataset[key] === value);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      if (empty) empty.hidden = visible > 0;
+    }
+    box.querySelectorAll("[data-filter-key]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.filterKey;
+        chosen[key] = btn.dataset.filterValue;
+        box.querySelectorAll(`[data-filter-key="${key}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        apply();
+      });
+    });
+  });
+
+  /* ---------- Eventos de e-commerce do GA4 (dataLayer; as tags ficam no GTM) ----------
+     view_item_list: vitrine com obras na tela; select_item: clique numa obra; view_item: página da obra;
+     generate_lead: clique no WhatsApp ou no contato de uma obra ou vitrine. Sem carrinho no site:
+     add_to_cart, begin_checkout e purchase não existem (a venda é fechada na conversa). */
+  window.dataLayer = window.dataLayer || [];
+  const track = (event, ecommerce, extra) => {
+    if (ecommerce) window.dataLayer.push({ ecommerce: null });
+    window.dataLayer.push(Object.assign({ event }, ecommerce ? { ecommerce } : {}, extra || {}));
+  };
+  const itemOf = (el, index) => ({
+    item_id: el.dataset.itemId || el.dataset.viewItem,
+    item_name: el.dataset.itemName,
+    item_category: el.dataset.itemCategory,
+    item_brand: "Efúgio Atelier",
+    ...(index ? { index } : {}),
+  });
+  document.querySelectorAll("[data-item-list]:not(a)").forEach((list) => {
+    const links = list.querySelectorAll("a[data-item-id]");
+    if (!links.length) return;
+    track("view_item_list", {
+      item_list_id: list.dataset.itemList,
+      item_list_name: list.dataset.itemListName || list.dataset.itemList,
+      items: [...links].map((a, i) => itemOf(a, i + 1)),
+    });
+  });
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest("a[data-item-id]");
+    if (card) {
+      track("select_item", {
+        item_list_id: card.dataset.itemList,
+        items: [itemOf(card, Number(card.dataset.itemIndex) || undefined)],
+      });
+    }
+    const lead = e.target.closest("[data-lead]");
+    if (lead) track("generate_lead", null, { lead_source: lead.dataset.lead, lead_item: lead.dataset.leadItem || document.title });
+  });
+  const viewed = document.querySelector("[data-view-item]");
+  if (viewed) track("view_item", { currency: "BRL", items: [itemOf(viewed)] });
+
   /* ---------- Galeria do produto ---------- */
   document.querySelectorAll("[data-gallery]").forEach((gallery) => {
     const mainImg = gallery.querySelector(".product-main img");

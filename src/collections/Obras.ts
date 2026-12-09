@@ -11,6 +11,17 @@ export const WORK_CATEGORIES = [
   { label: 'Abstrata e moderna', value: 'abstrata' },
   { label: 'Coleções', value: 'colecoes' },
   { label: 'Releituras', value: 'releituras' },
+  { label: 'Gatos', value: 'gatos' },
+  { label: 'Frutas', value: 'frutas' },
+  { label: 'Flores', value: 'flores' },
+]
+
+/** Ambientes da casa: usados nas vitrines de quadros decorativos (sala, cozinha...) */
+export const WORK_ROOMS = [
+  { label: 'Sala', value: 'sala' },
+  { label: 'Cozinha', value: 'cozinha' },
+  { label: 'Quarto', value: 'quarto' },
+  { label: 'Escritório', value: 'escritorio' },
 ]
 
 export const WORK_STATUS = [
@@ -64,6 +75,26 @@ export const Obras: CollectionConfig = {
       type: 'select',
       hasMany: true,
       options: WORK_CATEGORIES,
+      admin: { description: 'Técnica e tema. Também definem em quais vitrines de quadros decorativos a obra aparece.' },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'rooms',
+          label: 'Ambientes',
+          type: 'select',
+          hasMany: true,
+          options: WORK_ROOMS,
+          admin: { description: 'Ambientes em que a obra combina. Ela aparece na vitrine de cada ambiente marcado.' },
+        },
+        {
+          name: 'isSet',
+          label: 'Conjunto de peças',
+          type: 'checkbox',
+          admin: { description: 'Marque quando a obra é formada por várias peças (ex.: 6 pequenos quadros). Aparece em Conjuntos.' },
+        },
+      ],
     },
     {
       name: 'description',
